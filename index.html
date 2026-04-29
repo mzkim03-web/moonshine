@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <title>MOOZME Prototype</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="viewport">
+      <div class="app-shell" id="app-shell">
+        <section class="screen landing-screen is-visible" id="landing-screen" aria-label="Landing screen">
+          <div class="landing-screen__bg"></div>
+        </section>
+
+        <section class="screen home-screen" id="home-screen" aria-label="Home screen">
+          <div class="home-screen__bg"></div>
+          <div class="home-screen__mist" aria-hidden="true"></div>
+
+          <div class="home-screen__tap-zones">
+            <button class="nav-hit nav-hit--about" type="button" aria-label="About"></button>
+            <button class="nav-hit nav-hit--menu" type="button" aria-label="Open menu"></button>
+          </div>
+        </section>
+
+        <section class="screen about-screen" id="about-screen" aria-label="About screen">
+          <div class="about-screen__bg"></div>
+
+          <div class="about-screen__tap-zones">
+            <button class="nav-hit nav-hit--about-home" type="button" aria-label="Go home"></button>
+            <button class="nav-hit nav-hit--about-menu" type="button" aria-label="Open menu"></button>
+          </div>
+        </section>
+
+        <section class="screen practice-screen" id="practice-screen" aria-label="Today's practice screen">
+          <div class="practice-screen__bg"></div>
+
+          <div class="practice-screen__tap-zones">
+            <button class="nav-hit nav-hit--home" type="button" aria-label="Go home"></button>
+            <button class="nav-hit nav-hit--practice-menu" type="button" aria-label="Open menu"></button>
+            <button class="practice-action practice-action--cute" id="open-cute-card" type="button" aria-label="Open today's cute card"></button>
+            <button class="practice-action practice-action--practice" id="open-practice-card" type="button" aria-label="Open today's practice card"></button>
+          </div>
+        </section>
+
+        <section class="screen bible-screen" id="bible-screen" aria-label="Bible screen">
+          <div class="bible-screen__bg"></div>
+
+          <div class="bible-screen__tap-zones">
+            <button class="nav-hit nav-hit--bible-home" type="button" aria-label="Go home"></button>
+            <button class="nav-hit nav-hit--bible-menu" type="button" aria-label="Open menu"></button>
+            <button class="bible-action" id="open-bible-reader" type="button" aria-label="Start reading"></button>
+          </div>
+        </section>
+
+        <section class="screen community-screen" id="community-screen" aria-label="Community screen">
+          <div class="community-screen__scroll">
+            <div class="community-screen__bg"></div>
+
+            <div class="community-screen__tap-zones">
+              <button class="nav-hit nav-hit--community-home" type="button" aria-label="Go home"></button>
+              <button class="nav-hit nav-hit--community-menu" type="button" aria-label="Open menu"></button>
+            </div>
+          </div>
+
+          <button class="community-screen__write" type="button" aria-label="글쓰기"></button>
+        </section>
+
+        <section class="screen community-write-screen" id="community-write-screen" aria-label="Community write screen">
+          <div class="community-write-screen__bg"></div>
+          <button class="community-write-screen__close" type="button" aria-label="Close write screen"></button>
+          <input class="community-write-screen__title" id="community-write-title" type="text" aria-label="제목" />
+          <textarea class="community-write-screen__text" id="community-write-text" aria-label="내용"></textarea>
+        </section>
+
+        <section class="screen cutius-screen" id="cutius-screen" aria-label="Cutius test screen">
+          <div class="cutius-screen__bg"></div>
+          <button class="cutius-screen__result-close" id="cutius-result-close" type="button" aria-label="Close result"></button>
+          <div class="cutius-screen__camera-frame">
+            <video class="cutius-screen__camera" id="cutius-camera" autoplay playsinline muted></video>
+            <div class="cutius-screen__camera-message" id="cutius-camera-message" hidden>카메라 권한을 허용하면 여기에 화면이 보여요.</div>
+          </div>
+          <button class="cutius-screen__start" id="cutius-start" type="button" aria-label="검사 시작"></button>
+
+          <div class="cutius-screen__tap-zones">
+            <button class="nav-hit nav-hit--cutius-home" type="button" aria-label="Go home"></button>
+            <button class="nav-hit nav-hit--cutius-menu" type="button" aria-label="Open menu"></button>
+          </div>
+        </section>
+
+        <section class="screen bible-reader-screen" id="bible-reader-screen" aria-label="Bible reader">
+          <div class="bible-reader-screen__page" id="bible-reader-page"></div>
+          <button class="bible-reader-screen__close" id="close-bible-reader" type="button" aria-label="Close reader"></button>
+          <button class="bible-reader-screen__nav bible-reader-screen__nav--prev" id="bible-prev" type="button" aria-label="Previous page"></button>
+          <button class="bible-reader-screen__nav bible-reader-screen__nav--next" id="bible-next" type="button" aria-label="Next page"></button>
+        </section>
+
+        <section class="screen card-screen card-screen--cute" id="cute-card-screen" aria-label="Today's cute card">
+          <div class="card-screen__bg"></div>
+          <button class="card-screen__close" type="button" aria-label="Close card"></button>
+          <button class="card-screen__research" id="open-research-record" type="button" aria-label="Open research record"></button>
+        </section>
+
+        <section class="screen card-screen card-screen--practice" id="practice-card-screen" aria-label="Today's practice card">
+          <div class="card-screen__bg"></div>
+          <button class="card-screen__close" type="button" aria-label="Close card"></button>
+        </section>
+
+        <section class="screen research-screen" id="research-screen" aria-label="Research record screen">
+          <div class="research-screen__bg"></div>
+          <button class="research-screen__close" type="button" aria-label="Close research record"></button>
+          <label class="research-screen__photo" for="research-photo-input" aria-label="Attach photo">
+            <img class="research-screen__photo-preview" id="research-photo-preview" alt="" />
+          </label>
+          <input class="research-screen__photo-input" id="research-photo-input" type="file" accept="image/*" />
+          <textarea class="research-screen__text" id="research-text" aria-label="Research note"></textarea>
+        </section>
+
+        <section class="menu-overlay" id="menu-overlay" aria-label="Menu overlay" aria-hidden="true">
+          <div class="menu-overlay__bg"></div>
+          <button class="menu-overlay__close" id="menu-close" type="button" aria-label="Close menu">×</button>
+
+          <nav class="menu-overlay__list" aria-label="Menu">
+            <button class="menu-item menu-item--practice" id="menu-practice" type="button" aria-label="오늘의 연구">
+              <img src="./assets/menu-practice.png" alt="오늘의 실천" />
+            </button>
+            <button class="menu-item menu-item--bible" id="menu-bible" type="button" aria-label="성서 Bible">
+              <img src="./assets/menu-bible.png" alt="성서 Bible" />
+            </button>
+            <button class="menu-item menu-item--community" id="menu-community" type="button" aria-label="말랑 커뮤">
+              <img src="./assets/menu-community.png" alt="말랑 커뮤" />
+            </button>
+            <button class="menu-item menu-item--mypage" id="menu-mypage" type="button" aria-label="Cutius 검사">
+              <img src="./assets/menu-my-page.png" alt="My page" />
+            </button>
+          </nav>
+        </section>
+      </div>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

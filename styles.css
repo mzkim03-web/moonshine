@@ -1,0 +1,1105 @@
+:root {
+  --artboard-width: 390;
+  --artboard-height: 844;
+  --shell-scale: 1;
+  --mint-base: #e8ffd9;
+  --mint-soft: #dffff0;
+  --pink-soft: rgba(255, 194, 238, 0.55);
+  --line-soft: rgba(125, 158, 135, 0.28);
+  --white-glow: rgba(255, 255, 255, 0.9);
+  --transition-duration: 820ms;
+  --transition-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.75), transparent 30%),
+    linear-gradient(180deg, #f8fff2 0%, #dfffe4 48%, #d8fff4 100%);
+  font-family: "Avenir Next", "Nunito Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.viewport {
+  width: 100vw;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.app-shell {
+  position: relative;
+  width: calc(var(--artboard-width) * 1px);
+  height: calc(var(--artboard-height) * 1px);
+  overflow: hidden;
+  transform: scale(var(--shell-scale));
+  transform-origin: center center;
+  background: linear-gradient(180deg, var(--mint-base) 0%, var(--mint-soft) 100%);
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.landing-screen,
+.home-screen,
+.about-screen,
+.practice-screen,
+.bible-screen,
+.community-screen,
+.community-write-screen,
+.cutius-screen,
+.bible-reader-screen,
+.card-screen,
+.research-screen {
+  transition:
+    opacity var(--transition-duration) var(--transition-ease),
+    visibility var(--transition-duration) var(--transition-ease),
+    transform var(--transition-duration) var(--transition-ease),
+    filter var(--transition-duration) var(--transition-ease);
+}
+
+.landing-screen {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+  transform: scale(1);
+  filter: blur(0);
+  pointer-events: auto;
+}
+
+.home-screen {
+  opacity: 0;
+  visibility: hidden;
+  z-index: 1;
+  transform: scale(1.018);
+  filter: blur(8px);
+}
+
+.about-screen {
+  opacity: 0;
+  visibility: hidden;
+  z-index: 3;
+  transform: translateY(16px);
+  filter: blur(8px);
+}
+
+.practice-screen {
+  opacity: 0;
+  visibility: hidden;
+  z-index: 4;
+  transform: translateY(16px);
+  filter: blur(8px);
+}
+
+.bible-screen {
+  opacity: 0;
+  visibility: hidden;
+  z-index: 5;
+  transform: translateY(16px);
+  filter: blur(8px);
+}
+
+.community-screen {
+  opacity: 0;
+  visibility: hidden;
+  z-index: 6;
+  transform: translateY(16px);
+  filter: blur(8px);
+}
+
+.cutius-screen {
+  opacity: 0;
+  visibility: hidden;
+  z-index: 7;
+  transform: translateY(16px);
+  filter: blur(8px);
+}
+
+.bible-reader-screen {
+  opacity: 0;
+  visibility: hidden;
+  z-index: 8;
+  transform: translateX(10px);
+  filter: blur(8px);
+}
+
+.card-screen {
+  opacity: 0;
+  visibility: hidden;
+  z-index: 9;
+  transform: translateY(10px);
+  filter: blur(8px);
+}
+
+.research-screen {
+  opacity: 0;
+  visibility: hidden;
+  z-index: 10;
+  transform: translateY(10px);
+  filter: blur(8px);
+}
+
+body.is-home .landing-screen {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.012);
+  filter: blur(9px);
+  pointer-events: none;
+}
+
+body.is-home .home-screen {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  filter: blur(0);
+  pointer-events: auto;
+}
+
+body.is-about .home-screen {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.012);
+  filter: blur(8px);
+}
+
+body.is-about .about-screen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  filter: blur(0);
+  pointer-events: auto;
+}
+
+body.is-practice .home-screen,
+body.is-practice .about-screen {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.012);
+  filter: blur(8px);
+}
+
+body.is-practice .practice-screen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  filter: blur(0);
+  pointer-events: auto;
+}
+
+body.is-bible .home-screen,
+body.is-bible .about-screen,
+body.is-bible .practice-screen {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.012);
+  filter: blur(8px);
+}
+
+body.is-bible .bible-screen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  filter: blur(0);
+  pointer-events: auto;
+}
+
+body.is-bible-reader .bible-screen {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+body.is-community .home-screen,
+body.is-community .about-screen,
+body.is-community .practice-screen,
+body.is-community .bible-screen {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.012);
+  filter: blur(8px);
+}
+
+body.is-community .community-screen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  filter: blur(0);
+  pointer-events: auto;
+}
+
+body.is-community-write .community-screen,
+body.is-community-write .home-screen,
+body.is-community-write .about-screen,
+body.is-community-write .practice-screen,
+body.is-community-write .bible-screen {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.012);
+  filter: blur(8px);
+}
+
+body.is-community-write .community-write-screen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  filter: blur(0);
+  pointer-events: auto;
+}
+
+body.is-cutius .home-screen,
+body.is-cutius .about-screen,
+body.is-cutius .practice-screen,
+body.is-cutius .bible-screen,
+body.is-cutius .community-screen,
+body.is-cutius .community-write-screen {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.012);
+  filter: blur(8px);
+}
+
+body.is-cutius .cutius-screen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  filter: blur(0);
+  pointer-events: auto;
+}
+
+body.is-bible-reader .bible-reader-screen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  filter: blur(0);
+  pointer-events: auto;
+}
+
+body.is-card-cute .card-screen--cute,
+body.is-card-practice .card-screen--practice {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  filter: blur(0);
+  pointer-events: auto;
+}
+
+body.is-research-record .research-screen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  filter: blur(0);
+  pointer-events: auto;
+}
+
+.landing-screen__bg,
+.home-screen__bg,
+.about-screen__bg,
+.practice-screen__bg,
+.bible-screen__bg,
+.community-screen__bg,
+.community-write-screen__bg,
+.cutius-screen__bg,
+.bible-reader-screen__page,
+.card-screen__bg,
+.research-screen__bg {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+
+.landing-screen__bg {
+  background-image: url("./assets/landing.svg");
+}
+
+.home-screen__bg {
+  background-image: url("./assets/home-screen.svg");
+}
+
+.about-screen__bg {
+  background-image: url("./assets/about-screen.svg");
+}
+
+.practice-screen__bg {
+  background-image: url("./assets/practice-screen-03.svg");
+}
+
+.bible-screen__bg {
+  background-image: url("./assets/bible-screen.svg");
+}
+
+.community-screen__bg {
+  position: relative;
+  background-image: url("./assets/community-screen-scroll.svg");
+  inset: auto;
+  top: 0;
+  left: 0;
+  width: 390px;
+  height: 1122.84px;
+  background-position: top center;
+  background-size: 390px 1122.84px;
+}
+
+.community-write-screen__bg {
+  background-image: url("./assets/community-write.svg");
+}
+
+.cutius-screen__bg {
+  background-image: url("./assets/cutius-screen.svg");
+}
+
+.bible-reader-screen__page {
+  background-color: #ffffff;
+  background-image: url("./assets/bible-page-07.svg");
+  transition: transform 280ms ease, opacity 220ms ease;
+  will-change: transform;
+  touch-action: pan-y;
+}
+
+.card-screen--cute .card-screen__bg {
+  background-image: url("./assets/research-card-47.svg");
+}
+
+.card-screen--practice .card-screen__bg {
+  background-image: url("./assets/cute-card-38.svg");
+}
+
+.research-screen__bg {
+  background-image: url("./assets/research-record.svg");
+}
+
+.home-screen__mist {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.home-screen__mist::before,
+.home-screen__mist::after {
+  content: "";
+  position: absolute;
+  inset: auto;
+  border-radius: 50%;
+  filter: blur(18px);
+  opacity: 0.45;
+  animation: mistFloat 8s ease-in-out infinite alternate;
+}
+
+.home-screen__mist::before {
+  width: 180px;
+  height: 180px;
+  top: 104px;
+  left: 102px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.28), transparent 70%);
+}
+
+.home-screen__mist::after {
+  width: 240px;
+  height: 160px;
+  bottom: 170px;
+  left: 64px;
+  background: radial-gradient(circle, rgba(241, 255, 228, 0.5), transparent 74%);
+}
+
+.home-screen__tap-zones {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.about-screen__tap-zones {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.practice-screen__tap-zones {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.bible-screen__tap-zones {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.community-screen__tap-zones {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 390px;
+  height: 120px;
+  z-index: 4;
+}
+
+.community-screen {
+  overflow: hidden;
+}
+
+.community-screen__scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  z-index: 1;
+}
+
+.community-screen__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.community-screen__write {
+  position: absolute;
+  left: 127px;
+  top: 771px;
+  width: 136px;
+  height: 42px;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  border-radius: 22px;
+  background-color: transparent;
+  background-image: url("./assets/community-screen.svg");
+  background-repeat: no-repeat;
+  background-size: 390px 1122.84px;
+  background-position: -127px -771px;
+  cursor: pointer;
+  z-index: 5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cutius-screen__tap-zones {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 390px;
+  height: 120px;
+  z-index: 4;
+}
+
+.cutius-screen__result-close {
+  position: absolute;
+  top: 50px;
+  right: 15px;
+  width: 38px;
+  height: 38px;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 6;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cutius-screen__camera-frame {
+  position: absolute;
+  left: 32.55px;
+  top: 253.4px;
+  width: 325.33px;
+  height: 453.12px;
+  border-radius: 13.82px;
+  overflow: hidden;
+  z-index: 2;
+  background: transparent;
+}
+
+.cutius-screen__camera {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #ffffff;
+}
+
+.cutius-screen__camera-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.54);
+  font: 400 18px/1.5 "Helvetica Neue", Arial, sans-serif;
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.cutius-screen__camera-message[hidden] {
+  display: none;
+}
+
+.cutius-screen__start {
+  position: absolute;
+  left: 113px;
+  top: 728px;
+  width: 164px;
+  height: 50px;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cutius-screen.is-loading .cutius-screen__camera-frame,
+.cutius-screen.is-loading .cutius-screen__start,
+.cutius-screen.is-result .cutius-screen__camera-frame,
+.cutius-screen.is-result .cutius-screen__start {
+  display: none;
+}
+
+.cutius-screen.is-result .cutius-screen__tap-zones {
+  display: none;
+}
+
+.cutius-screen.is-result .cutius-screen__result-close {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.community-write-screen__close {
+  position: absolute;
+  top: 34px;
+  right: 14px;
+  width: 72px;
+  height: 86px;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 3;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.community-write-screen__title,
+.community-write-screen__text {
+  position: absolute;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #000;
+  font: 400 20px/1.35 "Helvetica Neue", Arial, sans-serif;
+  z-index: 3;
+  outline: none;
+  resize: none;
+  -webkit-appearance: none;
+}
+
+.community-write-screen__title::placeholder,
+.community-write-screen__text::placeholder {
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.community-write-screen__title {
+  left: 104px;
+  top: 160px;
+  width: 230px;
+  height: 34px;
+}
+
+.community-write-screen__text {
+  left: 48px;
+  top: 238px;
+  width: 294px;
+  height: 422px;
+  padding: 0;
+  line-height: 1.6;
+}
+
+.bible-action {
+  position: absolute;
+  left: 113px;
+  top: 640px;
+  width: 164px;
+  height: 50px;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bible-reader-screen__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 86px;
+  height: 110px;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  z-index: 3;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.bible-reader-screen__nav {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  z-index: 2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bible-reader-screen__nav--prev {
+  left: 0;
+}
+
+.bible-reader-screen__nav--next {
+  right: 0;
+}
+
+.practice-action {
+  position: absolute;
+  left: 104px;
+  width: 180px;
+  height: 44px;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.practice-action--cute {
+  top: 691px;
+}
+
+.practice-action--practice {
+  top: 750px;
+}
+
+.card-screen__close {
+  position: absolute;
+  top: 38px;
+  right: 14px;
+  width: 72px;
+  height: 92px;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 2;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card-screen__research {
+  position: absolute;
+  left: 112px;
+  top: 704px;
+  width: 166px;
+  height: 54px;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 2;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.research-screen__close {
+  position: absolute;
+  top: 38px;
+  right: 14px;
+  width: 72px;
+  height: 92px;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 4;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.research-screen__photo {
+  position: absolute;
+  left: 45.85px;
+  top: 164.86px;
+  width: 79.72px;
+  height: 79.72px;
+  display: block;
+  overflow: hidden;
+  border-radius: 7.28px;
+  cursor: pointer;
+  z-index: 5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.research-screen__photo.has-image {
+  background: #ffffff;
+}
+
+.research-screen__photo-preview {
+  width: 100%;
+  height: 100%;
+  display: none;
+  object-fit: cover;
+}
+
+.research-screen__photo.has-image .research-screen__photo-preview {
+  display: block;
+}
+
+.research-screen__photo-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.research-screen__text {
+  position: absolute;
+  left: 30px;
+  top: 275px;
+  width: 296px;
+  height: 330px;
+  border: 0;
+  padding: 12px 18px;
+  resize: none;
+  background: transparent;
+  color: rgba(61, 67, 65, 0.86);
+  font: 500 15px/1.7 "Avenir Next", "Nunito Sans", "Helvetica Neue", Arial, sans-serif;
+  outline: none;
+  z-index: 3;
+}
+
+.menu-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-18px);
+  transition:
+    opacity 320ms ease,
+    transform 320ms ease,
+    visibility 320ms ease;
+}
+
+body.is-menu-open .menu-overlay {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.menu-overlay__bg {
+  position: absolute;
+  inset: 0;
+  background: url("./assets/menu-bg.svg") center / 100% 100% no-repeat;
+}
+
+.menu-overlay__close {
+  position: absolute;
+  top: 28px;
+  right: 18px;
+  width: 86px;
+  height: 110px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: transparent;
+  font-size: 0;
+  line-height: 0;
+  z-index: 6;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+.menu-overlay__close:hover,
+.menu-overlay__close:focus-visible {
+  opacity: 0.8;
+  outline: none;
+}
+
+.menu-overlay__close:active {
+  transform: scale(0.94);
+}
+
+.menu-overlay__list {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+.menu-item {
+  position: absolute;
+  left: 28px;
+  width: 178px;
+  height: 42px;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 1;
+  transition: filter 160ms ease;
+}
+
+body.is-menu-open .menu-item {
+  opacity: 1;
+}
+
+.menu-item--practice {
+  top: 146px;
+  transition-delay: 60ms;
+}
+
+.menu-item--bible {
+  top: 209px;
+  transition-delay: 110ms;
+}
+
+.menu-item--community {
+  top: 273px;
+  transition-delay: 160ms;
+}
+
+.menu-item--mypage {
+  top: 333px;
+  transition-delay: 210ms;
+}
+
+.menu-item img {
+  display: none;
+  height: auto;
+}
+
+.menu-item--practice img {
+  width: 165px;
+}
+
+.menu-item--bible img {
+  width: 161px;
+}
+
+.menu-item--community img {
+  width: 155px;
+}
+
+.menu-item--mypage img {
+  width: 155px;
+}
+
+.menu-item:hover,
+.menu-item:focus-visible {
+  filter: brightness(0.88);
+  outline: none;
+}
+
+.menu-item:active {
+  transform: scale(0.985);
+}
+
+.nav-hit {
+  position: absolute;
+  top: 47px;
+  height: 57px;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  transition:
+    background-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 180ms ease,
+    border-color 220ms ease;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-hit:hover,
+.nav-hit:focus-visible {
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+.nav-hit:active {
+  transform: scale(0.985);
+  background: transparent;
+}
+
+.nav-hit--about {
+  left: 0;
+  width: 101px;
+}
+
+.nav-hit--menu {
+  right: 0;
+  width: 102px;
+}
+
+.home-screen .nav-hit--about {
+  top: 55px;
+  left: 0;
+  width: 102px;
+  height: 64px;
+  z-index: 5;
+}
+
+.home-screen .nav-hit--menu {
+  top: 48px;
+  left: 274px;
+  width: 116px;
+  height: 76px;
+  z-index: 5;
+}
+
+.nav-hit--home {
+  left: 0;
+  width: 101px;
+}
+
+.nav-hit--practice-menu {
+  right: 0;
+  width: 102px;
+}
+
+.nav-hit--bible-home {
+  left: 0;
+  width: 101px;
+}
+
+.nav-hit--bible-menu {
+  right: 0;
+  width: 102px;
+}
+
+.nav-hit--community-home {
+  left: 0;
+  width: 101px;
+}
+
+.nav-hit--community-menu {
+  right: 0;
+  width: 102px;
+}
+
+.nav-hit--cutius-home {
+  left: 0;
+  width: 101px;
+}
+
+.nav-hit--cutius-menu {
+  right: 0;
+  width: 102px;
+}
+
+.nav-hit--about-home {
+  left: 0;
+  width: 101px;
+}
+
+.nav-hit--about-menu {
+  right: 0;
+  width: 102px;
+}
+
+.about-screen .nav-hit--about-home {
+  top: 29px;
+  left: 0;
+  width: 72px;
+  height: 76px;
+  z-index: 5;
+}
+
+.about-screen .nav-hit--about-menu {
+  top: 24px;
+  left: 258px;
+  width: 132px;
+  height: 96px;
+  z-index: 5;
+}
+
+@keyframes mistFloat {
+  0% {
+    transform: translate3d(-4px, 0, 0);
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate3d(8px, -10px, 0);
+    opacity: 0.46;
+  }
+}
+
+@keyframes landingEggFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-screen,
+  .landing-screen__floating-egg,
+  .home-screen,
+  .practice-screen,
+  .bible-screen,
+  .community-screen,
+  .bible-reader-screen,
+  .card-screen,
+  .research-screen,
+  .menu-overlay,
+  .home-screen__mist::before,
+  .home-screen__mist::after,
+  .menu-item,
+  .menu-overlay__close,
+  .nav-hit {
+    animation: none !important;
+    transition-duration: 1ms !important;
+  }
+}
